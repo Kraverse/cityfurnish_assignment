@@ -114,7 +114,13 @@ The median delay is 31 days, the mean is 29.76 days and the maximum is 125 days.
 
 **Tool used:** ChatGPT. It helped interpret the assignment, formulate DuckDB SQL and pandas logic, troubleshoot the Colab/Excel workflow, and review the cohort, channel and post-end-date interpretations.
 
-**Prompt themes:** translate each assignment question into SQL; reproduce A1 in pandas and compare SQL/Pandas outputs; check duplicate payment IDs, amount mismatches and invalid rental references; investigate payments after rental end dates without assuming the cause.
+**Actual prompt excerpts from the working conversation:**  
+- “with pd.ExcelWriter(\"Cityfurnish_analysis_results.xlsx\") as writer: …” — troubleshooting the workbook export cell.  
+- “check github repo cityfurnish” — reviewing the submitted repository and artifacts.  
+- “is this analysis correct?” — checking the calculations and the interpretation caveats.  
+- “check github for latest one” — reviewing the newest repository state.
+
+These prompts were used alongside the step-by-step questions during SQL, pandas, Colab and result review. The key analytical tasks were to translate the assignment questions into SQL, reproduce A1 in pandas, check payment identifiers/amounts/references, and investigate post-end-date payments without assuming the cause.
 
 **What was checked or corrected:** an early interpretation of post-end-date payments could be read too quickly as overbilling. The analysis was refined by separating successful and failed attempts, counting distinct affected rentals, calculating the value share and delay distribution, and describing the result as a reconciliation flag rather than a confirmed billing error. Cohort and channel metric definitions were also made explicit.
 
