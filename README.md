@@ -9,7 +9,6 @@ Analysis of the **synthetic** customers, rentals and payments data supplied with
 - `Cityfurnish_Analytics_Report.md` — consolidated Parts A–D report source; PDF export remains to be added.
 - `Cityfurnish_Verification.md` — verification notes and caveats.
 - `Independent_Response.txt` — unchanged no-AI scenario response.
-- `Cityfurnish_analysis_results.xlsx` — analysis output workbook.
 
 ## Run
 Place `customers.txt`, `rentals.txt`, and `payments.txt` beside the script:
