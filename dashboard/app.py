@@ -17,7 +17,41 @@ html, body, [class*="css"] {font-family:'DM Sans',sans-serif;}
 .block-container {padding-top:1.35rem;padding-bottom:2.5rem;max-width:1500px;}
 [data-testid="stSidebar"] {background:#101a2d;border-right:1px solid #24334d;}
 [data-testid="stSidebar"] * {color:#e8eef8 !important;}
-[data-testid="stSidebar"] [data-testid="stMultiSelect"] span {color:#172033 !important;}
+
+/* Keep input surfaces light with dark, readable values in the dark sidebar. */
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-testid="stDateInput"] input {
+  background:#ffffff !important;
+  border:1px solid #cbd5e1 !important;
+}
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] *,
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] *,
+[data-testid="stSidebar"] [data-testid="stDateInput"] input {
+  color:#172033 !important;
+  -webkit-text-fill-color:#172033 !important;
+}
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] {
+  background:#e5e7eb !important;
+}
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] * {
+  color:#172033 !important;
+  -webkit-text-fill-color:#172033 !important;
+}
+[data-testid="stSidebar"] .stButton > button {
+  background:#ffffff !important;
+  color:#172033 !important;
+  border:1px solid #cbd5e1 !important;
+  min-height:46px;
+  font-weight:700 !important;
+}
+[data-testid="stSidebar"] .stButton > button * {
+  color:#172033 !important;
+}
+[data-testid="stSidebar"] .stButton > button:hover {
+  background:#eaf0f8 !important;
+  border-color:#94a3b8 !important;
+}
 [data-testid="stMetric"] {background:#fff;border:1px solid #e5eaf2;border-radius:15px;padding:17px 18px;box-shadow:0 4px 14px rgba(22,34,54,.045);}
 [data-testid="stMetricLabel"] {color:#667085;font-weight:600;}
 [data-testid="stMetricValue"] {color:#101828;font-weight:800;}
@@ -47,6 +81,10 @@ def load_data():
 customers, rentals, payments, cohorts = load_data()
 
 # ---------- Sidebar filters ----------
+def reset_filters():
+    for key in ("filter_channels", "filter_cities", "filter_categories", "date_preset", "custom_date_range"):
+        st.session_state.pop(key, None)
+
 with st.sidebar:
     st.markdown("<div style='font-size:1.35rem;font-weight:800;letter-spacing:-.04em'>CITYFURNISH</div><div style='font-size:.72rem;color:#9fb1cc !important;letter-spacing:.16em;font-weight:700'>ANALYTICS STUDIO</div>", unsafe_allow_html=True)
     st.divider()
@@ -54,14 +92,14 @@ with st.sidebar:
     all_channels = sorted(customers.channel.dropna().unique().tolist())
     all_cities = sorted(customers.city.dropna().unique().tolist())
     all_categories = sorted(rentals.product_category.dropna().unique().tolist())
-    selected_channels = st.multiselect("Acquisition channel", all_channels, default=all_channels)
-    selected_cities = st.multiselect("Customer city", all_cities, default=all_cities)
-    selected_categories = st.multiselect("Product category", all_categories, default=all_categories)
+    selected_channels = st.multiselect("Acquisition channel", all_channels, default=all_channels, key="filter_channels")
+    selected_cities = st.multiselect("Customer city", all_cities, default=all_cities, key="filter_cities")
+    selected_categories = st.multiselect("Product category", all_categories, default=all_categories, key="filter_categories")
     min_date = rentals.start_date.min().date()
     max_date = rentals.start_date.max().date()
-    preset = st.selectbox("Date range", ["All time", "Last 30 days", "Last 90 days", "Custom"], index=0)
+    preset = st.selectbox("Date range", ["All time", "Last 30 days", "Last 90 days", "Custom"], index=0, key="date_preset")
     if preset == "Custom":
-        chosen_dates = st.date_input("Rental start dates", value=(min_date, max_date), min_value=min_date, max_value=max_date)
+        chosen_dates = st.date_input("Rental start dates", value=(min_date, max_date), min_value=min_date, max_value=max_date, key="custom_date_range")
         if isinstance(chosen_dates, tuple) and len(chosen_dates) == 2:
             date_start, date_end = pd.Timestamp(chosen_dates[0]), pd.Timestamp(chosen_dates[1])
         else:
@@ -73,8 +111,7 @@ with st.sidebar:
     else:
         date_start, date_end = pd.Timestamp(min_date), pd.Timestamp(max_date)
     st.divider()
-    if st.button("↺ Reset all filters", use_container_width=True):
-        st.rerun()
+    st.button("↺ Reset all filters", use_container_width=True, on_click=reset_filters)
     st.caption("Filters apply to rental, payment and customer views. Cohort analysis is retained at its verified full-dataset level.")
 
 # ---------- Filtered data model ----------
