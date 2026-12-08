@@ -1,0 +1,11 @@
+I would first check whether both dashboards are measuring the same thing. “Collected rent” can mean cash received, rent billed, or rent earned, and each uses a different date.
+
+For example, if a customer pays ₹10,000 on April 2 for March rent, the cash view records it in April because that is when the money was received. The billing view records it in March because that is the month the rent belongs to.
+
+Refunds can also cause differences. One dashboard might show the full payment, while another subtracts the refund. Partial payments, advance payments, failed transactions, and month-end cut-offs can add to the difference.
+
+With only 30 minutes before the review, I would first compare the successful payment records and refund records for the month. I would check payment dates, amounts, transaction status, and refund dates to identify where the difference comes from.
+
+For the review, I would report **cash actually received minus refunds** as the main collected-rent figure, since it reflects the money received during the month. I would show billed rent separately and clearly label both figures so nobody confuses them.
+
+I would also mention that the numbers are not directly comparable until both dashboards use the same definition and date basis. The difference may be due to reporting logic rather than an actual data error.
