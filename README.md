@@ -6,7 +6,7 @@ Analysis of the **synthetic** customers, rentals and payments data supplied with
 - `Cityfurnish_Analytics.ipynb` — Colab notebook with DuckDB SQL, pandas reproduction, quality checks and Part C investigation.
 - `Cityfurnish_Analysis.sql` — standalone DuckDB queries.
 - `Cityfurnish_Analysis.py` — standalone pandas analysis and workbook/verification export.
-- `Cityfurnish_Analytics_Report.pdf` — consolidated Parts A–D report (to be added).
+- `Cityfurnish_Analytics_Report.md` — consolidated Parts A–D report source; PDF export remains to be added.
 - `Cityfurnish_Verification.md` — verification notes and caveats.
 - `Independent_Response.txt` — unchanged no-AI scenario response.
 - `Cityfurnish_analysis_results.xlsx` — analysis output workbook.
