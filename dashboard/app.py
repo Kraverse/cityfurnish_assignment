@@ -19,6 +19,28 @@ html, body, [class*="css"] {font-family:'DM Sans',sans-serif;}
 [data-testid="stSidebar"] * {color:#e8eef8 !important;}
 
 /* Keep input surfaces light with dark, readable values in the dark sidebar. */
+/* Force the selected selectbox value and its input text to stay dark.
+   Streamlit/BaseWeb renders these as nested generated classes, so target
+   the stable data-baseweb wrapper and all text-bearing descendants. */
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"],
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] div,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] span,
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] input {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  opacity: 1 !important;
+}
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] input {
+  caret-color: #111827 !important;
+}
+[data-baseweb="popover"] [role="listbox"],
+[data-baseweb="popover"] [role="option"],
+[data-baseweb="popover"] [role="option"] * {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
 [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] > div,
 [data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] > div,
 [data-testid="stSidebar"] [data-testid="stDateInput"] input {
